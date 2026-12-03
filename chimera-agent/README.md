@@ -43,31 +43,51 @@ Data is organized by task, then by case. All files of a case, including the imag
 s3://TODO_BUCKET_NAME/
 └── data/
     ├── task1/
-    │   └── <case_id>/                                      e.g. T1-001                 
+    │   └── T1-001/
     │       ├── structured-prompt.json
     │       ├── prostate-biopsy-decision-clinical-data.json
     │       ├── prostate-modality-level-neural-representations.json
     │       ├── prostate-biopsy-decision.json               (labelled cases only)
     │       ├── prostate-biopsy-decision-reasoning.json     (labelled cases only)
-    │       └── MRI: one .mha file per sequence             (TODO: file names)
+    │       ├── T1-001_t2w.mha
+    │       ├── T1-001_adc.mha
+    │       └── T1-001_hbv.mha
     ├── task2/
-    │   └── <case_id>/                                      e.g. T2-001
+    │   └── T2-001/
     │       ├── structured-prompt.json
     │       ├── prostate-treatment-decision-clinical-data.json
     │       ├── prostate-modality-level-neural-representations.json
     │       ├── prostate-treatment-decision.json            (labelled cases only)
     │       ├── prostate-treatment-decision-reasoning.json  (labelled cases only)
-    │       ├── MRI: one .mha file per sequence             (TODO: file names)
-    │       └── biopsy whole-slide images, .tiff            (TODO: file names)
+    │       ├── T2-001_t2w.mha
+    │       ├── T2-001_adc.mha
+    │       ├── T2-001_hbv.mha
+    │       ├── T2-001_biopsy_1.tiff
+    │       └── T2-001_biopsy_2.tiff
     └── task3/
-        └── <case_id>/                                      e.g. T3-001
+        └── T3-001/
             ├── structured-prompt.json
             ├── prostate-time-to-recurrence-or-last-follow-up-clinical-data.json
             ├── prostate-modality-level-neural-representations.json
             ├── prostate-time-to-recurrence-or-last-follow-up.json
-            ├── MRI: one .mha file per sequence             (TODO: file names)
-            └── biopsy and prostatectomy whole-slide images, .tiff   (TODO: file names)
+            ├── T3-001_t2w.mha
+            ├── T3-001_adc.mha
+            ├── T3-001_hbv.mha
+            ├── T3-001_biopsy_1.tiff
+            └── T3-001_prostatectomy_1.tiff
 ```
+
+Case folders are named `T1-<nnn>`, `T2-<nnn>` and `T3-<nnn>` for Tasks 1, 2 and 3. Image files are named after the case:
+
+| File name | Content |
+| --- | --- |
+| `<case_id>_t2w.mha` | T2-weighted MRI |
+| `<case_id>_adc.mha` | Apparent diffusion coefficient (ADC) map |
+| `<case_id>_hbv.mha` | Diffusion-weighted MRI (DWI) |
+| `<case_id>_biopsy_<n>.tiff` | Biopsy whole-slide image `n` (Tasks 2 and 3) |
+| `<case_id>_prostatectomy_<n>.tiff` | Prostatectomy whole-slide image `n` (Task 3) |
+
+The number of slides varies per case.
 
 Each case folder is self-contained, so cases can be processed independently and in parallel. Files are stored as individual objects (no archives), so you can download only what you need. For example, experiments on the precomputed embeddings need only the small JSON files.
 
